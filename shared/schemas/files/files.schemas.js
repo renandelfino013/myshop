@@ -9,5 +9,6 @@ export const fileschema = z.object({
   namefile: namefileschema,
   filesize: filesizeschema,
   mimetype: mimetypeschema,
+  file: z.instanceof(File).optional(),
 })
 export const validatefileSchema = (data) => validateSchema(fileschema, data)

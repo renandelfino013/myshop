@@ -1,6 +1,6 @@
 import cloudinary from "infra/cloudinary/cloudinary";
 import { requestContext } from "infra/request-context/request-context";
-import { validatefileSchema } from "schemas/files/files.schemas";
+import { validatefileSchema } from "shared/schemas/files/files.schemas";
 export async function uploadFile(file) {
   if (!file) {
     return false;

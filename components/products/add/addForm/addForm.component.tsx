@@ -167,6 +167,8 @@ export function AddForm() {
             type: error.code,
             message: 'Já existe um produto com essas informações.',
           })
+        } else if (error.statusCode === 401) {
+          router.push('/')
         } else if (error.statusCode === 500) {
           setError('root', {
             type: error.code,
@@ -220,7 +222,7 @@ export function AddForm() {
 
         <div
           onClick={() => router.reload()}
-          className="bg-blue-500 hover:bg-blue-300 text-zinc-200 font-bold py-2 px-4 border-b-4 rounded-2xl flex flex-row items-center w-fit gap-2"
+          className="bg-blue-500 hover:bg-blue-300 text-zinc-200 font-bold p-2 mb-5 px-4 border-b-4 rounded-2xl flex flex-row items-center w-fit gap-2"
         >
           <Image
             src="/assets/products/arrow/left-arrow-white.png"

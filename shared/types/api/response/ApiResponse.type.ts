@@ -1,5 +1,5 @@
 export interface ApiErrorDetail {
-  field?: string
+  field: string
   message: string
 }
 

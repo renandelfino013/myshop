@@ -1,11 +1,21 @@
+import { ApiErrorDetail } from "shared/types/api/response/ApiResponse.type";
+
 export class ApiError extends Error {
+  statusCode: number;
+  code: string;
+  details?: ApiErrorDetail[];
+
   constructor(
     message: string,
-    public statusCode: number,
-    public code: string,
-    public details?: unknown,
+    statusCode: number,
+    code: string,
+    details?: ApiErrorDetail[],
   ) {
     super(message);
-    this.name = "AppError";
+
+    this.name = "ApiError";
+    this.statusCode = statusCode;
+    this.code = code;
+    this.details = details;
   }
 }

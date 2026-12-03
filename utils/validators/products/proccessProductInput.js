@@ -13,7 +13,7 @@ export async function proccessProductInput(fields, files) {
   const desc = fields.desc?.[0];
   const productId = fields.productId?.[0];
   // if front fails is beacause of this line below
-  const image = files.file?.[0] ?? undefined;
+  const image = files.file?.[0] || files.image?.[0] || undefined;
 
   try {
     await handleUploadedFile(image);

@@ -1,7 +1,7 @@
 import { useRouter } from 'next/router'
 import Image from 'next/image'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useForm, Controller } from 'react-hook-form'
+import { useForm, Controller, FieldPath } from 'react-hook-form'
 import { AddhookProduct } from 'hooks/products/products.hooks'
 import z from 'zod'
 import { FieldError } from 'components/errors/form-errors/field-error'
@@ -16,8 +16,8 @@ import { makeCheck } from 'schemas/validator/front-validation/front-validation'
 import { schemaPostCategory } from 'schemas/categorys/category.schema'
 import { formProductsSchema } from 'schemas/files/front/files.chemas-extended'
 import { verifyFile } from 'front-services/files/front-files.services'
-import { ApiError } from 'utils/errors/front/front-error'
 
+import { ApiError } from 'utils/errors/front/front-error'
 type ProductFormInput = z.input<typeof formProductsSchema>
 export type ProductFormOutput = z.output<typeof formProductsSchema>
 
@@ -154,14 +154,28 @@ export function AddForm() {
       await addProduct(data)
     } catch (error) {
       if (error instanceof ApiError) {
-        setError('root.serverError', {
-          type: error.code,
-          message: error.message,
-        })
+        if (error.code === 'VALIDATION_ERROR' && error.details) {
+          for (const detail of error.details) {
+            setError(detail.field as FieldPath<ProductFormOutput>, {
+              type: 'server',
+              message: detail.message,
+            })
+          }
+        }
+        if (error.statusCode === 409) {
+          setError('root', {
+            type: error.code,
+            message: 'Já existe um produto com essas informações.',
+          })
+        } else if (error.statusCode === 500) {
+          setError('root', {
+            type: error.code,
+            message: 'Erro interno do servidor. Tente novamente mais tarde.',
+          })
+        }
       }
     }
   }
-
   return (
     <>
       <div className="w-full h-full justify-center bg-white text-black p-1 z-60 overflow-auto scrollbar-none relative rounded-lg">
@@ -335,7 +349,12 @@ export function AddForm() {
               </span>
 
               <textarea
-                className="border border-gray-300 rounded-lg p-1 w-full focus:outline-none"
+                className="border border-gray-300 rounded-lg p-1 w-full focus:outline-none
+        min-h-24 max-h-40
+    resize-none
+    overflow-y-auto
+    "
+
                 id="descricao"
                 {...register('desc')}
                 cols={30}
@@ -345,36 +364,38 @@ export function AddForm() {
             </div>
 
             {/* Imagem */}
-            <label
-              htmlFor="image"
-              className="border-2 border-dashed border-spacing-4 border-black rounded-lg w-full h-[90%] flex text-center flex-col items-center justify-center hover:bg-gray-100 hover:transition-all active:bg-gray-100 active:transition-all cursor-pointer"
-            >
-              <Image
-                alt="Imagem do produto"
-                src={preview ?? '/assets/addimageICon/image.png'}
-                width={100}
-                height={100}
-                unoptimized={!!preview}
-                className="object-contain"
-              />
+            <div className="h-full ">
+              <label
+                htmlFor="image"
+                className="border-2 border-dashed border-spacing-4 border-black rounded-lg w-full h-fit flex text-center flex-col items-center justify-center hover:bg-gray-100 hover:transition-all active:bg-gray-100 active:transition-all cursor-pointer"
+              >
+                <Image
+                  alt="Imagem do produto"
+                  src={preview ?? '/assets/addimageICon/image.png'}
+                  width={100}
+                  height={100}
+                  unoptimized={!!preview}
+                  className="w-30 h-22  object-contain  mt-2 mb-2"
+                />
 
-              <p className="font-medium">
-                {image ? image.name : 'adicionar imagem do produto'}
-              </p>
+                <p className="font-medium overflow-auto text-ellipsis whitespace-nowrap w-full text-gray-400 scrollbar-none">
+                  {image ? image.name : 'adicionar imagem do produto'}
+                </p>
 
-              <p className="font-normal text-gray-400">
-                {image ? 'trocar imagem' : 'Png ou Jpeg'}
-              </p>
+                <p className="font-normal text-gray-400">
+                  {image ? 'trocar imagem' : 'Png ou Jpeg'}
+                </p>
 
-              <input
-                id="image"
-                type="file"
-                accept="image/*"
-                className="hidden"
-                {...register('file')}
-                onChange={handleImageChange}
-              />
-            </label>
+                <input
+                  id="image"
+                  type="file"
+                  accept="image/*"
+                  className="hidden"
+                  {...register('file')}
+                  onChange={handleImageChange}
+                />
+              </label>
+            </div>
 
             {!isvalidFile && <FieldError message="arquivo invalido" />}
             {errors.filesize && <FieldError message="o tamanho maximo é 5mb" />}
@@ -385,7 +406,7 @@ export function AddForm() {
             {/* Submit */}
             {errors.root && (
               <div className=" text-red-500 text-center">
-                <FieldError message="Ocorreu um erro ao enviar o formulário. Por favor, tente novamente." />
+                <FieldError message={errors.root.message} />
               </div>
             )}
             <button

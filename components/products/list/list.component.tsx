@@ -1,4 +1,7 @@
-import { ListAllproducts } from 'hooks/products/products.hooks'
+import {
+  ListAllproducts,
+  RemovehookProduct,
+} from 'hooks/products/products.hooks'
 import { AddProduct } from 'components/products/add/addProducts.component'
 import Image from 'next/image'
 import { useState } from 'react'
@@ -8,6 +11,7 @@ export function Listproducts() {
   const { data: products } = ListAllproducts()
   const [openEdit, setOpenedit] = useState(false)
   const [selectedProduct, setSelectedProduct] = useState(null)
+  const { mutate: deleteproduct } = RemovehookProduct()
 
   function closeMenu() {
     setOpenedit(false)
@@ -76,7 +80,12 @@ export function Listproducts() {
                     quality={90}
                   />
                 </div>
-                <div className="h-full w-full bg-red-600 rounded-xl">
+                <div
+                  className="h-full w-full bg-red-600 rounded-xl"
+                  onClick={() => {
+                    deleteproduct(product.id)
+                  }}
+                >
                   <Image
                     src="/assets/products/trash/trash-bin.png"
                     alt="delete"

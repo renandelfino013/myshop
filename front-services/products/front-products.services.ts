@@ -56,3 +56,15 @@ export async function PutProduct(
 
   return handleApiResponse(res)
 }
+
+export async function DeleteProduct(
+  data: number | string
+): Promise<ApiResponse<undefined>> {
+  console.log('chegando aq no delete: ', data)
+  const res = await fetch(`/api/v1/produtos?id=${data}`, {
+    method: 'DELETE',
+    credentials: 'include',
+  })
+
+  return handleApiResponse(res)
+}

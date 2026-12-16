@@ -1,7 +1,8 @@
-import { useQuery, useMutation } from '@tanstack/react-query'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { ProductFormOutput } from 'components/products/add/addForm/addForm.component'
 import {
   addProduct,
+  DeleteProduct,
   getproducts,
   PutProduct,
 } from 'front-services/products/front-products.services'
@@ -26,5 +27,13 @@ export function ChangehookProduct() {
   return useMutation<ApiResponse<Product>, Error, ProductFormOutput>({
     mutationKey: ['products'],
     mutationFn: PutProduct,
+  })
+}
+export function RemovehookProduct() {
+  const queryClient = useQueryClient()
+  return useMutation<ApiResponse<undefined>, Error, number | string>({
+    mutationKey: ['products'],
+    mutationFn: DeleteProduct,
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['products'] }),
   })
 }

@@ -2,9 +2,10 @@ import { useMyUser } from 'hooks/users/users.hooks'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useState } from 'react'
-
 export function HamburgerMenu() {
   const [open, setOpen] = useState(false)
+  const { data: user } = useMyUser()
+  const isAdmin = user?.[0]?.role === 'ADMIN' ? true : false
 
   function openMenu() {
     setOpen(true)
@@ -13,14 +14,7 @@ export function HamburgerMenu() {
   function closeMenu() {
     setOpen(false)
   }
-  const { data: user } = useMyUser()
-  const admin = () => {
-    if (!user?.success) return undefined
 
-    const data = user.data
-
-    return data?.role === 'ADMIN'
-  }
   return (
     <>
       <button
@@ -64,20 +58,20 @@ export function HamburgerMenu() {
           <Link href="/categorias" onClick={closeMenu}>
             Categorias
           </Link>
-          {admin() && (
-            <Link href="/products" onClick={closeMenu}>
-              Gerenciar Produtos
-            </Link>
-          )}
-          {admin() && (
-            <Link href="/pedidos" onClick={closeMenu}>
-              Gerenciar Pedidos
-            </Link>
-          )}
-          {admin() && (
-            <Link href="/usuarios" onClick={closeMenu}>
-              Gerenciar Usuários
-            </Link>
+          {isAdmin && (
+            <>
+              <Link href="/products" onClick={closeMenu}>
+                Gerenciar Produtos
+              </Link>
+
+              <Link href="/pedidos" onClick={closeMenu}>
+                Gerenciar Pedidos
+              </Link>
+
+              <Link href="/usuarios" onClick={closeMenu}>
+                Gerenciar Usuários
+              </Link>
+            </>
           )}
         </nav>
       </aside>

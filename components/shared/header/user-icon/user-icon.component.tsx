@@ -9,8 +9,10 @@ export function Usericon() {
 
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
 
-  const { data: user } = useMyUser()
+  const { data: datauser } = useMyUser()
+  const user = datauser?.[0]
   const foundUser = !!user
+  console.log(foundUser)
   function openMenu() {
     setOpen(true)
   }

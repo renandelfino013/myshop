@@ -9,9 +9,7 @@ export function UserOpen({
   const logout = useLogoutMyUser()
   const { data: user } = useMyUser()
 
-  if (!user?.success) return null
-
-  const data = user.data[0]
+  const data = user?.[0]
 
   if (!data) return null
 

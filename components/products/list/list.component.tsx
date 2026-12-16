@@ -37,11 +37,11 @@ export function Listproducts() {
               key={product.id}
               className="flex  items-center justify-center gap-2  p-2 rounded-lg shadow-md border border-zinc-300 hover:shadow-lg transition-shadow duration-300 w-full bg-zinc-100"
             >
-              <div className="h-full max-w-[70px] w-full bg-zinc-300 rounded-lg">
+              <div className="h-full max-w-[100px] w-full bg-zinc-300 rounded-lg">
                 <Image
                   src={`${product.image}`}
                   alt="user"
-                  className="w-full h-full object-cover  border-zinc-400 border shadow-2xl rounded-lg  "
+                  className="w-full h-full object-cover min-w-[75px] min-h-[70px] border-zinc-400 border shadow-2xl rounded-lg  "
                   style={{ cursor: 'pointer' }}
                   width={50}
                   height={50}
@@ -58,7 +58,7 @@ export function Listproducts() {
                 </h3>
                 <div className="font-semibold">R$ {product.preco}</div>
                 <div className="font-semibold">ID: {product.id}</div>
-                <div className="font-medium bg-green-300 w-fit p-1 rounded-2xl">
+                <div className="font-medium bg-green-300 w-fit p-1.5 rounded-2xl">
                   🟢 Estoque: {product.estoque}
                 </div>
               </div>
@@ -89,7 +89,7 @@ export function Listproducts() {
                   <Image
                     src="/assets/products/trash/trash-bin.png"
                     alt="delete"
-                    className="w-full h-full object-cover 
+                    className="w-full h-full  object-cover 
                 border border-zinc-500 p-1.5 shadow-2xl rounded-xl  "
                     style={{ cursor: 'pointer' }}
                     width={40}

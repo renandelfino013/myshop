@@ -172,6 +172,7 @@ export function AddForm({ product, choose, SubmitFn }: forminterface) {
     try {
       if (choose === 'edit') {
         await SubmitFn(data)
+        router.reload()
       } else if (choose === 'add' && !data.file) {
         setError('file', {
           type: 'manual',
@@ -180,6 +181,7 @@ export function AddForm({ product, choose, SubmitFn }: forminterface) {
         return
       } else {
         await addProduct(data)
+        router.reload()
       }
     } catch (error) {
       if (error instanceof ApiError) {

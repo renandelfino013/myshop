@@ -9,8 +9,11 @@ export async function ValidateAndExtractDatafile(request) {
     }
   })();
 
-  if (request.method == "PUT" && !file) return [true, { nofile: true }];
-  else if (!file) return [false];
+  if (request.method == "PUT" && !file) {
+    return [true, { nofile: true }];
+  } else if (!file) {
+    return [false];
+  }
   const namefile = file.name;
   const filesize = file.size;
   const mimetype = file.type;

@@ -51,7 +51,6 @@ export async function Postproduct(
 
   try {
     await verifyuserRole(role, context);
-
     result = await uploadFile(image_file.filepath);
 
     await Insertproduct(

@@ -18,12 +18,18 @@ import { formProductsSchema } from 'schemas/files/front/files.chemas-extended'
 import { verifyFile } from 'front-services/files/front-files.services'
 
 import { ApiError } from 'utils/errors/front/front-error'
+import { Product } from 'shared/types/api/Products/Products.type'
+
 type ProductFormInput = z.input<typeof formProductsSchema>
 export type ProductFormOutput = z.output<typeof formProductsSchema>
-
+interface forminterface {
+  product?: Product
+  choose: 'add' | 'edit'
+  SubmitFn?: (data: ProductFormOutput) => Promise<unknown>
+}
 type Prop = 'mark' | 'category'
 
-export function AddForm() {
+export function AddForm({ product, choose, SubmitFn }: forminterface) {
   const router = useRouter()
 
   const [openbrands, setOpenbrands] = useState(false)
@@ -46,7 +52,7 @@ export function AddForm() {
   const { mutateAsync: createbrand } = NewBrand()
   const { mutateAsync: createcategory } = NewCategory()
   const { mutateAsync: addProduct } = AddhookProduct()
-
+  const formresolver = formProductsSchema
   const {
     register,
     handleSubmit,
@@ -55,17 +61,30 @@ export function AddForm() {
     setValue,
     setError,
   } = useForm<ProductFormInput, undefined, ProductFormOutput>({
-    resolver: zodResolver(formProductsSchema),
-    defaultValues: { price: 0 },
+    resolver: zodResolver(formresolver),
+    defaultValues: {
+      name: product?.nome ?? '',
+      price: product?.preco ?? 0,
+      stock: product?.estoque ?? 0,
+      desc: product?.descricao ?? '',
+      categoryId: product?.categoria.id ?? '',
+      markId: product?.marca.id ?? '',
+      productId: product?.id ?? undefined,
+    },
   })
-
   useEffect(() => {
+    if (choose === 'edit' && product) {
+      setValue('productId', product.id)
+    }
+
     return () => {
       if (previewUrl.current) {
         URL.revokeObjectURL(previewUrl.current)
+        previewUrl.current = null
       }
     }
-  }, [])
+  }, [choose, product?.id, setValue])
+  useEffect(() => {}, [errors])
 
   function handlePreview(file: File | null) {
     if (previewUrl.current) {
@@ -123,10 +142,10 @@ export function AddForm() {
     if (!file) {
       setImage(null)
       handlePreview(null)
-      setIsvalidFile(false)
+
+      setIsvalidFile(choose === 'edit')
       return
     }
-
     setImage(file)
     handlePreview(file)
 
@@ -151,7 +170,17 @@ export function AddForm() {
 
   async function onSubmit(data: ProductFormOutput) {
     try {
-      await addProduct(data)
+      if (choose === 'edit') {
+        await SubmitFn(data)
+      } else if (choose === 'add' && !data.file) {
+        setError('file', {
+          type: 'manual',
+          message: 'Selecione uma imagem',
+        })
+        return
+      } else {
+        await addProduct(data)
+      }
     } catch (error) {
       if (error instanceof ApiError) {
         if (error.code === 'VALIDATION_ERROR' && error.details) {
@@ -237,11 +266,13 @@ export function AddForm() {
         </div>
 
         <section className="flex flex-col gap-2 w-full h-full justify-center items-center">
-          <span className="font-bold text-3xl">Cadastro de produto</span>
+          <span className="font-bold text-3xl">
+            {choose === 'add' ? 'Cadastro' : 'Edição'} de produto
+          </span>
 
           <form
             onSubmit={handleSubmit(onSubmit)}
-            method="POST"
+
             className="flex flex-col gap-6 w-full h-full border border-gray-300 rounded-lg p-4 shadow-lg text-[1.2rem]"
           >
             {/* Nome */}
@@ -373,7 +404,11 @@ export function AddForm() {
               >
                 <Image
                   alt="Imagem do produto"
-                  src={preview ?? '/assets/addimageICon/image.png'}
+                  src={
+                    preview ??
+                    product?.image ??
+                    '/assets/addimageICon/image.png'
+                  }
                   width={100}
                   height={100}
                   unoptimized={!!preview}

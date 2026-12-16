@@ -23,7 +23,7 @@ export function AddProduct() {
       )}
       {open && (
         <div className="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-50 w-full h-full    overflow-auto">
-          <AddForm />
+          <AddForm choose="add" />
         </div>
       )}
     </>

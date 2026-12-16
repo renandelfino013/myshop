@@ -1,12 +1,24 @@
 import { ListAllproducts } from 'hooks/products/products.hooks'
 import { AddProduct } from 'components/products/add/addProducts.component'
 import Image from 'next/image'
+import { useState } from 'react'
+import { EditProduct } from './edit/edit.component'
 
 export function Listproducts() {
   const { data: products } = ListAllproducts()
+  const [openEdit, setOpenedit] = useState(false)
+  const [selectedProduct, setSelectedProduct] = useState(null)
+
+  function closeMenu() {
+    setOpenedit(false)
+  }
 
   return (
     <>
+      {openEdit && (
+        <div className="fixed inset-0 z-40 bg-black/50" onClick={closeMenu} />
+      )}
+      {openEdit && <EditProduct product={selectedProduct} />}
       <AddProduct />
       {products?.data.length == 0 && (
         <div className="font-bold text-center text-2xl m-1 ">
@@ -21,7 +33,7 @@ export function Listproducts() {
               key={product.id}
               className="flex  items-center justify-center gap-2  p-2 rounded-lg shadow-md border border-zinc-300 hover:shadow-lg transition-shadow duration-300 w-full bg-zinc-100"
             >
-              <div className="h-full max-w-[100px] w-full bg-zinc-300 rounded-lg">
+              <div className="h-full max-w-[70px] w-full bg-zinc-300 rounded-lg">
                 <Image
                   src={`${product.image}`}
                   alt="user"
@@ -47,7 +59,13 @@ export function Listproducts() {
                 </div>
               </div>
               <div className="h-full w-11 flex flex-col items-center justify-center gap-2">
-                <div className="h-full w-full bg-zinc-300 rounded-xl">
+                <div
+                  onClick={() => {
+                    setSelectedProduct(product)
+                    setOpenedit(true)
+                  }}
+                  className="h-full w-full bg-zinc-300 rounded-xl"
+                >
                   <Image
                     src="/assets/products/edit/pencil.png"
                     alt="edit"

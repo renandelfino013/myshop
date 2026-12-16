@@ -33,3 +33,26 @@ export async function addProduct(
 
   return handleApiResponse(res)
 }
+export async function PutProduct(
+  data: ProductFormOutput
+): Promise<ApiResponse<undefined>> {
+  const formData = new FormData()
+
+  Object.entries(data).forEach(([key, value]) => {
+    if (value === undefined || value === null) return
+
+    if (key === 'file') {
+      formData.append(key, value as File)
+      return
+    }
+
+    formData.append(key, String(value))
+  })
+  const res = await fetch('/api/v1/produtos', {
+    method: 'PUT',
+    body: formData,
+    credentials: 'include',
+  })
+
+  return handleApiResponse(res)
+}

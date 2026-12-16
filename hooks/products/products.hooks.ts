@@ -3,6 +3,7 @@ import { ProductFormOutput } from 'components/products/add/addForm/addForm.compo
 import {
   addProduct,
   getproducts,
+  PutProduct,
 } from 'front-services/products/front-products.services'
 import { Product } from 'shared/types/api/Products/Products.type'
 import { ApiResponse } from 'shared/types/api/response/ApiResponse.type'
@@ -19,5 +20,11 @@ export function AddhookProduct() {
   return useMutation<ApiResponse<Product>, Error, ProductFormOutput>({
     mutationKey: ['products'],
     mutationFn: addProduct,
+  })
+}
+export function ChangehookProduct() {
+  return useMutation<ApiResponse<Product>, Error, ProductFormOutput>({
+    mutationKey: ['products'],
+    mutationFn: PutProduct,
   })
 }

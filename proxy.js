@@ -12,7 +12,7 @@ const redis = Redis.fromEnv()
 const environment = process.env.VERCEL_ENV || 'development'
 const ratelimit = new Ratelimit({
   redis,
-  limiter: Ratelimit.slidingWindow(10, '10 s'),
+  limiter: Ratelimit.slidingWindow(30, '10 s'),
   prefix: `@upstash/ratelimit:${environment}`,
   analytics: true,
 })

@@ -1,4 +1,4 @@
-import { AddForm } from 'components/products/add/addForm/addForm.component'
+import { AddForm } from 'components/products/admin/add/addForm/addForm.component'
 import { ChangehookProduct } from 'hooks/products/products.hooks'
 import { Product } from 'shared/types/api/Products/Products.type'
 

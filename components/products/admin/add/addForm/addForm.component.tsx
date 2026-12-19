@@ -234,13 +234,13 @@ export function AddForm({ product, choose, SubmitFn }: forminterface) {
           </div>
         )}
 
-        {opencategorys && !CategoryIsError && categorys.success && (
+        {opencategorys && !CategoryIsError && (
           <div
             onClick={() => closeMenu('category')}
             className="fixed inset-0 top-0 left-0 bg-black/50 z-10 flex justify-center items-center"
           >
             <Myselect
-              items={categorys.data}
+              items={categorys}
               getKey={(c) => c.id}
               title="Categorias"
               getLabel={(c) => c.nome}

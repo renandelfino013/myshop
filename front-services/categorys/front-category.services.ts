@@ -2,12 +2,12 @@ import type { Category } from 'shared/types/api/Category/Category.type'
 import type { ApiResult } from 'shared/types/api/response/ApiResponse.type'
 import { handleApiResponse } from 'utils/errors/front/handleApiResponse'
 
-export async function getCategorys(): Promise<ApiResult<Category[]>> {
+export async function getCategorys(): Promise<Category[]> {
   const res = await fetch('/api/v1/categorias', {
     credentials: 'include',
   })
   if (!res.ok) throw new Error('Error on list category')
-  return res.json()
+  return handleApiResponse<Category[]>(res)
 }
 export async function PostCategory(name: string): Promise<ApiResult<void>> {
   const res = await fetch('/api/v1/categorias', {

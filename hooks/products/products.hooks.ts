@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { ProductFormOutput } from 'components/products/add/addForm/addForm.component'
+import { ProductFormOutput } from 'components/products/admin/add/addForm/addForm.component'
 import {
   addProduct,
   DeleteProduct,
@@ -10,7 +10,7 @@ import { Product } from 'shared/types/api/Products/Products.type'
 import { ApiResponse } from 'shared/types/api/response/ApiResponse.type'
 
 export function ListAllproducts() {
-  return useQuery({
+  return useQuery<Product[]>({
     queryKey: ['products'],
     queryFn: getproducts,
     refetchInterval: 0,

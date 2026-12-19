@@ -1,14 +1,14 @@
-import { ProductFormOutput } from 'components/products/add/addForm/addForm.component'
+import { ProductFormOutput } from 'components/products/admin/add/addForm/addForm.component'
 import type { Product } from 'shared/types/api/Products/Products.type'
 import type { ApiResponse } from 'shared/types/api/response/ApiResponse.type'
 import { handleApiResponse } from 'utils/errors/front/handleApiResponse'
 
-export async function getproducts(): Promise<ApiResponse<Product[]>> {
+export async function getproducts(): Promise<Product[]> {
   const res = await fetch('/api/v1/produtos', {
     credentials: 'include',
   })
   if (!res.ok) throw new Error('Error on list products')
-  return res.json()
+  return handleApiResponse<Product[]>(res)
 }
 export async function addProduct(
   data: ProductFormOutput

@@ -51,7 +51,7 @@ export function HamburgerMenu() {
           X
         </button>
         <nav className="mt-4 flex flex-col gap-2">
-          <Link href="/" onClick={closeMenu}>
+          <Link href="/homepage" onClick={closeMenu}>
             Home
           </Link>
 

@@ -1,6 +1,9 @@
 import { useState } from 'react'
 import { AddForm } from './addForm/addForm.component'
-export function AddProduct() {
+interface addproductsinterface {
+  productsNumber: number
+}
+export function AddProduct({ productsNumber }: addproductsinterface) {
   const [open, setOpen] = useState(false)
 
   function openMenu() {
@@ -13,10 +16,18 @@ export function AddProduct() {
   return (
     <>
       <div
-        className="text-white bg-gradient-to-b  from-blue-500 to-blue-400 hover:bg-gradient-to-bl focus:ring-4 focus:outline-none focus:ring-cyan-300 dark:focus:ring-cyan-800 font-medium rounded-base text-sm px-4 py-2.5 text-center leading-5"
+        className="flex flex-row justify-between  items-center w-full  h-14  mt-5 p-2"
         onClick={openMenu}
       >
-        +
+        <h1 className="font-semibold text-2xl text-shadow-2xs">
+          Produtos ({productsNumber}){' '}
+        </h1>
+        <button
+          className=" bg-blue-500 p-2 rounded-2xl text-white font-medium shadow-2xl hover:bg-blue-400 "
+          onClick={openMenu}
+        >
+          adicionar produto +
+        </button>
       </div>
       {open && (
         <div className="fixed inset-0 z-40 bg-black/50" onClick={closeMenu} />
